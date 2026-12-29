@@ -3,6 +3,37 @@ defmodule HouseRules.GenericNamesTest do
 
   alias HouseRules.GenericNames
 
+  test "a test module passes, since its subject carries the name" do
+    """
+    defmodule App.SchemaHelperTest do
+    end
+    """
+    |> to_source_file("test/app/schema_helper_test.exs")
+    |> run_check(GenericNames)
+    |> refute_issues()
+  end
+
+  test "an allowed module name passes at any depth" do
+    """
+    defmodule App.DataCase do
+    end
+    """
+    |> to_source_file("test/support/data_case.ex")
+    |> run_check(GenericNames)
+    |> refute_issues()
+  end
+
+  test "the allowed param admits a module and a function by name" do
+    """
+    defmodule App.ErrorHelpers do
+      def swagger_info, do: %{}
+    end
+    """
+    |> to_source_file("lib/app/error_helpers.ex")
+    |> run_check(GenericNames, allowed: [ErrorHelpers, :swagger_info])
+    |> refute_issues()
+  end
+
   test "a function named with a generic word is an issue" do
     """
     defmodule Sample do

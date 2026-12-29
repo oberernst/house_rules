@@ -5,7 +5,7 @@ defmodule HouseRules.GenericNames do
     param_defaults: [
       words: ~w(envelope wrapper payload data info item object handler manager helper),
       functions: [process: 2],
-      allowed: [:handle_info]
+      allowed: [:handle_info, DataCase]
     ],
     explanations: [
       check: """
@@ -14,11 +14,12 @@ defmodule HouseRules.GenericNames do
       reader the type and withholds the subject.
 
       A callback declared under `@impl` is named by its behaviour and passes.
+      A module whose name ends in `Test` is named for its subject and passes.
       """,
       params: [
         words: "The generic words. A name fails when one is a whole segment of it.",
         functions: "Function names that fail at one arity, as `name: arity`.",
-        allowed: "Function names that pass whatever their segments."
+        allowed: "Function names, and last segments of module names, that pass."
       ]
     ]
 
@@ -69,16 +70,9 @@ defmodule HouseRules.GenericNames do
       |> List.last()
       |> to_string()
 
-    words = Regex.scan(~r/[A-Z]+(?![a-z])|[A-Z][a-z0-9]*/, name)
-
-    parts =
-      words
-      |> List.flatten()
-      |> Enum.map(&String.downcase/1)
-
-    case generic(parts, ctx) do
-      nil -> {ast, ctx}
-      word -> {ast, flag(ctx, meta, name, word)}
+    case exempt_module?(name, ctx) do
+      true -> {ast, ctx}
+      false -> {ast, judge_module(ctx, meta, name)}
     end
   end
 
@@ -87,6 +81,24 @@ defmodule HouseRules.GenericNames do
   end
 
   defp walk(ast, ctx), do: {ast, ctx}
+
+  defp exempt_module?(name, ctx) do
+    String.ends_with?(name, "Test") or Module.concat([name]) in ctx.params.allowed
+  end
+
+  defp judge_module(ctx, meta, name) do
+    words = Regex.scan(~r/[A-Z]+(?![a-z])|[A-Z][a-z0-9]*/, name)
+
+    parts =
+      words
+      |> List.flatten()
+      |> Enum.map(&String.downcase/1)
+
+    case generic(parts, ctx) do
+      nil -> ctx
+      word -> flag(ctx, meta, name, word)
+    end
+  end
 
   defp review(ctx, _meta, nil), do: ctx
 
