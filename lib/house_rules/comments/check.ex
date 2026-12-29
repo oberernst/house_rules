@@ -15,6 +15,7 @@ defmodule HouseRules.Comments.Check do
   alias Credo.SourceFile
   alias HouseRules.Comments.Review
   alias HouseRules.Comments.Review.Cache
+  alias HouseRules.Paths
 
   defmacro __using__(options) do
     id = Keyword.fetch!(options, :id)
@@ -25,7 +26,7 @@ defmodule HouseRules.Comments.Check do
       use Credo.Check,
         base_priority: :high,
         category: :readability,
-        param_defaults: [files: %{included: ["lib/", "test/", "config/", "mix.exs"]}],
+        param_defaults: [paths: ["lib/", "test/", "config/", "mix.exs"]],
         explanations: [check: unquote(explanation)]
 
       @impl Credo.Check
@@ -39,6 +40,14 @@ defmodule HouseRules.Comments.Check do
   @spec issues(SourceFile.t(), keyword(), module(), atom()) :: [Issue.t()]
   def issues(source_file, params, check, id) do
     ctx = Context.build(source_file, params, check)
+
+    case Paths.under?(source_file.filename, ctx.params.paths) do
+      true -> offenses(source_file, ctx, check, id)
+      false -> []
+    end
+  end
+
+  defp offenses(source_file, ctx, check, id) do
     source = SourceFile.source(source_file)
 
     source_file.filename

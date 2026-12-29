@@ -9,7 +9,7 @@ defmodule HouseRules.FlatCallArgumentsTest do
       def run(map), do: Enum.sort(Map.keys(map))
     end
     """
-    |> to_source_file()
+    |> to_source_file("lib/sample.ex")
     |> run_check(FlatCallArguments)
     |> assert_issue(%{line_no: 2})
   end
@@ -20,7 +20,7 @@ defmodule HouseRules.FlatCallArgumentsTest do
       def run(list), do: Enum.join(list |> sort(), ",")
     end
     """
-    |> to_source_file()
+    |> to_source_file("lib/sample.ex")
     |> run_check(FlatCallArguments)
     |> assert_issue(%{line_no: 2})
   end
@@ -35,7 +35,7 @@ defmodule HouseRules.FlatCallArgumentsTest do
       end
     end
     """
-    |> to_source_file()
+    |> to_source_file("lib/sample.ex")
     |> run_check(FlatCallArguments)
     |> refute_issues()
   end
@@ -49,7 +49,7 @@ defmodule HouseRules.FlatCallArgumentsTest do
       end
     end
     """
-    |> to_source_file()
+    |> to_source_file("lib/sample.ex")
     |> run_check(FlatCallArguments)
     |> refute_issues()
   end
@@ -66,7 +66,7 @@ defmodule HouseRules.FlatCallArgumentsTest do
       end
     end
     """
-    |> to_source_file()
+    |> to_source_file("lib/sample.ex")
     |> run_check(FlatCallArguments)
     |> refute_issues()
   end
@@ -82,7 +82,7 @@ defmodule HouseRules.FlatCallArgumentsTest do
       end
     end
     """
-    |> to_source_file()
+    |> to_source_file("lib/sample.ex")
     |> run_check(FlatCallArguments)
     |> refute_issues()
   end
@@ -94,7 +94,7 @@ defmodule HouseRules.FlatCallArgumentsTest do
       def run(opts), do: opts
     end
     """
-    |> to_source_file()
+    |> to_source_file("lib/sample.ex")
     |> run_check(FlatCallArguments)
     |> refute_issues()
   end

@@ -2,7 +2,7 @@ defmodule HouseRules.MoxVerifyOnExit do
   use Credo.Check,
     base_priority: :high,
     category: :warning,
-    param_defaults: [files: %{included: ["test/**/*_test.exs"]}],
+    param_defaults: [paths: ["test/"]],
     explanations: [
       check: """
       Every test module using Mox declares `setup :verify_on_exit!`, so an
@@ -11,14 +11,17 @@ defmodule HouseRules.MoxVerifyOnExit do
     ]
 
   alias Credo.Code
+  alias HouseRules.Paths
 
   @impl true
   def run(%SourceFile{} = source_file, params) do
     ctx = Context.build(source_file, params, __MODULE__, %{mox: [], verified?: false})
+    name = source_file.filename
 
-    source_file
-    |> Code.prewalk(&walk/2, ctx)
-    |> issues()
+    case Paths.under?(name, ctx.params.paths) and String.ends_with?(name, "_test.exs") do
+      true -> source_file |> Code.prewalk(&walk/2, ctx) |> issues()
+      false -> []
+    end
   end
 
   defp walk({:setup, _, [:verify_on_exit!]} = ast, ctx) do

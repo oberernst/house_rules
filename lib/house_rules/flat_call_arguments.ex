@@ -2,7 +2,7 @@ defmodule HouseRules.FlatCallArguments do
   use Credo.Check,
     base_priority: :high,
     category: :readability,
-    param_defaults: [files: %{included: ["lib/", "test/"]}],
+    param_defaults: [paths: ["lib/", "test/"]],
     explanations: [
       check: """
       Remote call arguments hold no remote call and no pipe; the value is
@@ -14,6 +14,7 @@ defmodule HouseRules.FlatCallArguments do
     ]
 
   alias Credo.Code
+  alias HouseRules.Paths
 
   @typespecs [:spec, :type, :typep, :opaque, :callback, :macrocallback]
 
@@ -21,6 +22,13 @@ defmodule HouseRules.FlatCallArguments do
   def run(%SourceFile{} = source_file, params) do
     ctx = Context.build(source_file, params, __MODULE__)
 
+    case Paths.under?(source_file.filename, ctx.params.paths) do
+      true -> issues(source_file, ctx)
+      false -> []
+    end
+  end
+
+  defp issues(source_file, ctx) do
     source_file
     |> Code.prewalk(&walk/2, ctx)
     |> Map.fetch!(:issues)

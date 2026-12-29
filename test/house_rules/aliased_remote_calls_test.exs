@@ -9,7 +9,7 @@ defmodule HouseRules.AliasedRemoteCallsTest do
       def run, do: Ecto.Changeset.change(%{})
     end
     """
-    |> to_source_file()
+    |> to_source_file("lib/sample.ex")
     |> run_check(AliasedRemoteCalls)
     |> assert_issue(%{line_no: 2, trigger: "Ecto.Changeset.change"})
   end
@@ -22,7 +22,7 @@ defmodule HouseRules.AliasedRemoteCallsTest do
       def run, do: Changeset.change(%{})
     end
     """
-    |> to_source_file()
+    |> to_source_file("lib/sample.ex")
     |> run_check(AliasedRemoteCalls)
     |> refute_issues()
   end
@@ -37,7 +37,7 @@ defmodule HouseRules.AliasedRemoteCallsTest do
       def run, do: :ok
     end
     """
-    |> to_source_file()
+    |> to_source_file("lib/sample.ex")
     |> run_check(AliasedRemoteCalls)
     |> refute_issues()
   end
@@ -49,7 +49,7 @@ defmodule HouseRules.AliasedRemoteCallsTest do
       alias Ecto.Adapters.{SQL, Postgres}
     end
     """
-    |> to_source_file()
+    |> to_source_file("lib/sample.ex")
     |> run_check(AliasedRemoteCalls)
     |> refute_issues()
   end
@@ -60,7 +60,7 @@ defmodule HouseRules.AliasedRemoteCallsTest do
       def run, do: __MODULE__.Inner.go()
     end
     """
-    |> to_source_file()
+    |> to_source_file("lib/sample.ex")
     |> run_check(AliasedRemoteCalls)
     |> refute_issues()
   end

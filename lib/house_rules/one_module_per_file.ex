@@ -2,7 +2,7 @@ defmodule HouseRules.OneModulePerFile do
   use Credo.Check,
     base_priority: :high,
     category: :design,
-    param_defaults: [files: %{included: ["lib/"]}],
+    param_defaults: [paths: ["lib/"]],
     explanations: [
       check: """
       A file defines one module. A second `defmodule`, nested or beside the
@@ -11,11 +11,19 @@ defmodule HouseRules.OneModulePerFile do
     ]
 
   alias Credo.Code
+  alias HouseRules.Paths
 
   @impl true
   def run(%SourceFile{} = source_file, params) do
     ctx = Context.build(source_file, params, __MODULE__, %{modules: 0})
 
+    case Paths.under?(source_file.filename, ctx.params.paths) do
+      true -> issues(source_file, ctx)
+      false -> []
+    end
+  end
+
+  defp issues(source_file, ctx) do
     source_file
     |> Code.prewalk(&walk/2, ctx)
     |> Map.fetch!(:issues)

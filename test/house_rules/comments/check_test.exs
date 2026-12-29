@@ -48,6 +48,13 @@ defmodule HouseRules.Comments.CheckTest do
     |> refute_issues()
   end
 
+  test "a file outside the covered paths is clean" do
+    @source
+    |> to_source_file(".credo.exs")
+    |> run_check(Marker)
+    |> refute_issues()
+  end
+
   test "an edited file under the same name is reviewed again" do
     first = to_source_file("# TODO: one.\ndefmodule Sample do\nend\n", "lib/edited.ex")
     second = to_source_file("defmodule Sample do\nend\n", "lib/edited.ex")

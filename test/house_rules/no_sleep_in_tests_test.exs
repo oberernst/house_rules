@@ -20,6 +20,28 @@ defmodule HouseRules.NoSleepInTestsTest do
     ])
   end
 
+  test "a sleep outside the covered paths is clean" do
+    """
+    defmodule Sample do
+      def wait, do: Process.sleep(50)
+    end
+    """
+    |> to_source_file("lib/sample.ex")
+    |> run_check(NoSleepInTests)
+    |> refute_issues()
+  end
+
+  test "the paths param moves the scope" do
+    """
+    defmodule Sample do
+      def wait, do: Process.sleep(50)
+    end
+    """
+    |> to_source_file("lib/sample.ex")
+    |> run_check(NoSleepInTests, paths: ["lib/"])
+    |> assert_issue(%{line_no: 2})
+  end
+
   test "assert_receive and a monitor are clean" do
     """
     defmodule SampleTest do

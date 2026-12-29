@@ -3,6 +3,17 @@ defmodule HouseRules.MoxVerifyOnExitTest do
 
   alias HouseRules.MoxVerifyOnExit
 
+  test "a support file that uses Mox is clean" do
+    """
+    defmodule Sample.Mocks do
+      Mox.defmock(Sample.HTTPMock, for: Sample.HTTP)
+    end
+    """
+    |> to_source_file("test/support/mocks.ex")
+    |> run_check(MoxVerifyOnExit)
+    |> refute_issues()
+  end
+
   test "a module importing Mox without verify_on_exit! is an issue" do
     """
     defmodule SampleTest do
@@ -12,7 +23,7 @@ defmodule HouseRules.MoxVerifyOnExitTest do
       test "x", do: expect(HTTPMock, :request, 1, fn _ -> :ok end)
     end
     """
-    |> to_source_file()
+    |> to_source_file("test/sample_test.exs")
     |> run_check(MoxVerifyOnExit)
     |> assert_issue(%{line_no: 3, trigger: "Mox"})
   end
@@ -25,7 +36,7 @@ defmodule HouseRules.MoxVerifyOnExitTest do
       test "x", do: Mox.expect(HTTPMock, :request, 1, fn _ -> :ok end)
     end
     """
-    |> to_source_file()
+    |> to_source_file("test/sample_test.exs")
     |> run_check(MoxVerifyOnExit)
     |> assert_issue(%{line_no: 4, trigger: "Mox"})
   end
@@ -41,7 +52,7 @@ defmodule HouseRules.MoxVerifyOnExitTest do
       test "x", do: expect(HTTPMock, :request, 1, fn _ -> :ok end)
     end
     """
-    |> to_source_file()
+    |> to_source_file("test/sample_test.exs")
     |> run_check(MoxVerifyOnExit)
     |> refute_issues()
   end
@@ -54,7 +65,7 @@ defmodule HouseRules.MoxVerifyOnExitTest do
       test "x", do: assert(true)
     end
     """
-    |> to_source_file()
+    |> to_source_file("test/sample_test.exs")
     |> run_check(MoxVerifyOnExit)
     |> refute_issues()
   end

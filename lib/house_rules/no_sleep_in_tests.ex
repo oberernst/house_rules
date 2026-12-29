@@ -2,7 +2,7 @@ defmodule HouseRules.NoSleepInTests do
   use Credo.Check,
     base_priority: :high,
     category: :warning,
-    param_defaults: [files: %{included: ["test/"]}],
+    param_defaults: [paths: ["test/"]],
     explanations: [
       check: """
       A test waits on an event, never on the clock. `assert_receive`, a
@@ -12,11 +12,19 @@ defmodule HouseRules.NoSleepInTests do
     ]
 
   alias Credo.Code
+  alias HouseRules.Paths
 
   @impl true
   def run(%SourceFile{} = source_file, params) do
     ctx = Context.build(source_file, params, __MODULE__)
 
+    case Paths.under?(source_file.filename, ctx.params.paths) do
+      true -> issues(source_file, ctx)
+      false -> []
+    end
+  end
+
+  defp issues(source_file, ctx) do
     source_file
     |> Code.prewalk(&walk/2, ctx)
     |> Map.fetch!(:issues)

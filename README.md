@@ -7,7 +7,7 @@ Credo checks for house style. One `mix credo --strict` run covers the code rules
 ```elixir
 def deps do
   [
-    {:house_rules, github: "oberernst/house_rules", tag: "v0.1.0", only: [:dev, :test], runtime: false}
+    {:house_rules, github: "oberernst/house_rules", tag: "v0.1.1", only: [:dev, :test], runtime: false}
   ]
 end
 ```
@@ -48,6 +48,8 @@ A check is switched off for a path with Credo's `files` parameter, in `.credo.ex
 {HouseRules.NoSleepInTests, files: %{excluded: ["test/my_app/clock_test.exs"]}}
 ```
 
+A check's own scope is its `paths` parameter, a list of path prefixes. `NoSleepInTests` covers `test/`, and the exclusion above leaves that scope as it is.
+
 `HouseRules.NoInlineDisable` reports every `# credo:disable` comment, and no comment switches it off.
 
 ## Comment checks
@@ -71,6 +73,6 @@ Indented samples, fenced blocks, tables and `iex>` lines are skipped. The word c
 
 Each convention is one check under `HouseRules.Comments`: `Register`, `CausalChain`, `Semicolon`, `Aside`, `Justification`, `Length`, `Divider`, `Addressee`, `Marker`, `CommentedCode`, `DocChannel`, `DurationUnit`, `Restatement`, `Suppression`, `FirstPerson`, `Placeholder`, `Provenance`, `Temporal`, `Caller`, `Narration`, `Signpost`, `Personification`, `ColonList`, `Vocabulary`, `Copula`, `Participle`, `Parallelism`, `Idiom`, `Filler`, `Intensifier`, `Vague`, `Emphasis`, `Question`, `Symbol`, `RepeatedWord`, `Language`. `mix credo explain HouseRules.Comments.Register` prints what a convention reports.
 
-The comment checks read `lib/`, `test/`, `config/` and `mix.exs`, so a project lists `config/` and `mix.exs` under `files.included` in its `.credo.exs`. `HouseRules.Comments.Templates` reads the `.heex` files under `lib/`, which Credo does not load, and reports each offense with its convention's id.
+The comment checks cover `lib/`, `test/`, `config/` and `mix.exs` (their `paths` parameter), so a project lists `config/` and `mix.exs` under `files.included` in its `.credo.exs`. `HouseRules.Comments.Templates` reads the `.heex` files under `lib/`, which Credo does not load, and reports each offense with its convention's id.
 
 These checks replace `mix comments` from [comment_review](https://github.com/oberernst/comment_review).
