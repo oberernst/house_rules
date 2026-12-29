@@ -7,7 +7,7 @@ Credo checks for house style. One `mix credo --strict` run covers the code rules
 ```elixir
 def deps do
   [
-    {:house_rules, github: "oberernst/house_rules", tag: "v0.1.2", only: [:dev, :test], runtime: false}
+    {:house_rules, github: "oberernst/house_rules", tag: "v0.1.3", only: [:dev, :test], runtime: false}
   ]
 end
 ```
@@ -20,6 +20,7 @@ end
 |---|---|
 | `HouseRules.AliasedRemoteCalls` | a remote call through a multi-segment module name |
 | `HouseRules.BlockBody` | a `, do:` definition whose body spans several lines |
+| `HouseRules.ConstantReadback` | a test whose whole body compares a call without arguments to a literal |
 | `HouseRules.FlatCallArguments` | a remote call or a pipe inside the arguments of a remote call |
 | `HouseRules.ForbiddenReference` | a module, remote function, `use` or local call in a path a rule closes to it |
 | `HouseRules.GenericNames` | a function or module named with a generic container word |

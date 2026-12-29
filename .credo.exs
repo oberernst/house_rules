@@ -11,6 +11,7 @@
         extra: [
           {HouseRules.AliasedRemoteCalls, []},
           {HouseRules.BlockBody, []},
+          {HouseRules.ConstantReadback, []},
           {HouseRules.FlatCallArguments, []},
           {HouseRules.GenericNames, []},
           {HouseRules.MoxVerifyOnExit, []},
