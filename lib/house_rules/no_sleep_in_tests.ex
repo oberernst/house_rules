@@ -7,7 +7,8 @@ defmodule HouseRules.NoSleepInTests do
       check: """
       A test waits on an event, never on the clock. `assert_receive`, a
       monitor's `:DOWN` message, `:sys.get_state/1` or a polling assertion
-      replaces `Process.sleep/1` and `:timer.sleep/1`.
+      replaces `Process.sleep/1` and `:timer.sleep/1`. A process parked with
+      `Process.sleep(:infinity)` waits on nothing and passes.
       """
     ]
 
@@ -29,6 +30,8 @@ defmodule HouseRules.NoSleepInTests do
     |> Code.prewalk(&walk/2, ctx)
     |> Map.fetch!(:issues)
   end
+
+  defp walk({{:., _, [_module, :sleep]}, _, [:infinity]} = ast, ctx), do: {ast, ctx}
 
   defp walk({{:., _, [{:__aliases__, _, [:Process]}, :sleep]}, meta, _} = ast, ctx) do
     {ast, flag(ctx, meta, "Process.sleep")}

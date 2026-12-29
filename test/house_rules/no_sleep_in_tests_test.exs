@@ -20,6 +20,20 @@ defmodule HouseRules.NoSleepInTestsTest do
     ])
   end
 
+  test "a stand-in process parked forever is clean" do
+    """
+    defmodule SampleTest do
+      test "the monitor fires" do
+        pid = spawn(fn -> Process.sleep(:infinity) end)
+        assert Process.alive?(pid)
+      end
+    end
+    """
+    |> to_source_file("test/sample_test.exs")
+    |> run_check(NoSleepInTests)
+    |> refute_issues()
+  end
+
   test "a sleep outside the covered paths is clean" do
     """
     defmodule Sample do

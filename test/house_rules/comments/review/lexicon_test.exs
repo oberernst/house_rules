@@ -134,7 +134,7 @@ defmodule HouseRules.Comments.Review.LexiconTest do
         "It isn't a cache, it's a queue.",
         "No polling, no queries."
       ],
-      passes: ["Returns no rows."]
+      passes: ["Returns no rows.", "Nodes that sent no readings, NO TRAFFIC, or WITHIN LIMITS."]
     ],
     idiom: [
       flags: [

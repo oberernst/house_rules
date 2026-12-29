@@ -109,7 +109,7 @@ defmodule HouseRules.Comments.Review.Lexicon do
       {~r/\bnot (only|just|merely|simply)\b/i, "a negative parallelism"},
       {~r/\b(isn't|is not|aren't|are not)\b[^.]{2,50}(, it's|, it is|\. It's|— it's)/i,
        "a negative parallelism"},
-      {~r/\bno \w+, no \w+/i, "a negative parallelism"}
+      {~r/\b[Nn]o \w+, no \w+/, "a negative parallelism"}
     ],
     idiom: [
       {~r/\b(under the hood|out of the box|belt[- ]and[- ](suspenders|braces)|foot-?guns?|load-bearing|on the fly|heavy lifting|silver bullet|rabbit hole|blast radius|behind the scenes|for free|in the wild|sanity[- ]check\w*|smoking gun|low-hanging|rule of thumb|the hard way|moving parts|kicks? in|boils? down|plays? nicely|last line of defen[cs]e|safety net|single source of truth|happy path|chicken[- ]and[- ]egg|gotchas?|seams?)\b/i,
