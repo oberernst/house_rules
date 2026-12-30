@@ -17,6 +17,7 @@ defmodule HouseRules.Comments.Review do
   alias HouseRules.Comments.Review.Offense
   alias HouseRules.Comments.Review.Restatement
   alias HouseRules.Comments.Review.Source
+  alias HouseRules.Comments.Review.StrandedVerb
   alias HouseRules.Comments.Review.Unit
 
   @comment_words 35
@@ -103,7 +104,7 @@ defmodule HouseRules.Comments.Review do
     %Convention{
       id: :restatement,
       title: "a comment adds to the code",
-      reports: "a unit whose every word is in the code it describes"
+      reports: "a unit whose every word is in the described code"
     },
     %Convention{
       id: :suppression,
@@ -154,6 +155,12 @@ defmodule HouseRules.Comments.Review do
       id: :colon_list,
       title: "a sentence has a subject and a verb",
       reports: "a label, a colon and a list in place of a sentence"
+    },
+    %Convention{
+      id: :stranded_verb,
+      title: "ends each sentence on its content",
+      reports:
+        "a sentence that ends on a fronted object, a light subject and a verb, such as \"which features it uses\", \"how it works\" and \"the file it opened\""
     },
     %Convention{
       id: :vocabulary,
@@ -254,7 +261,8 @@ defmodule HouseRules.Comments.Review do
       commented_code(file, unit),
       restatement(file, unit),
       suppression(file, unit),
-      doc_channel(file, unit)
+      doc_channel(file, unit),
+      stranded_verb(file, unit)
     ]
     |> Enum.concat()
   end
@@ -347,7 +355,14 @@ defmodule HouseRules.Comments.Review do
   defp restatement(file, unit) do
     unit
     |> Restatement.restates?()
-    |> when_true(file, unit, :restatement, "every word is in the code it describes")
+    |> when_true(file, unit, :restatement, "every word is in the described code")
+  end
+
+  defp stranded_verb(file, unit) do
+    case StrandedVerb.find(unit.prose) do
+      nil -> []
+      clause -> [offense(file, unit, :stranded_verb, "a stranded verb: #{clause}")]
+    end
   end
 
   defp suppression(file, %Unit{kind: :comment} = unit) do

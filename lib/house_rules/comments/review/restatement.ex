@@ -1,6 +1,6 @@
 defmodule HouseRules.Comments.Review.Restatement do
   @moduledoc """
-  Detects a unit whose every word appears in the code it describes.
+  Detects a unit whose every word appears in the described code.
 
   SEL-94-003, the NASA C style guide, sets the rule in section 2.3. "Do not
   paraphrase the code." Words are compared by stem, after identifiers are split

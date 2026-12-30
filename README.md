@@ -7,7 +7,7 @@ Credo checks for house style. One `mix credo --strict` run covers the code rules
 ```elixir
 def deps do
   [
-    {:house_rules, github: "oberernst/house_rules", tag: "v0.1.5", only: [:dev, :test], runtime: false}
+    {:house_rules, github: "oberernst/house_rules", tag: "v0.1.6", only: [:dev, :test], runtime: false}
   ]
 end
 ```
@@ -72,7 +72,7 @@ A unit is one of:
 
 Indented samples, fenced blocks, tables and `iex>` lines are skipped. The word checks also skip inline code and quoted text.
 
-Each convention is one check under `HouseRules.Comments`: `Register`, `CausalChain`, `Semicolon`, `Aside`, `Justification`, `Length`, `Divider`, `Addressee`, `Marker`, `CommentedCode`, `DocChannel`, `DurationUnit`, `Restatement`, `Suppression`, `FirstPerson`, `Placeholder`, `Provenance`, `Temporal`, `Caller`, `Narration`, `Signpost`, `Personification`, `ColonList`, `Vocabulary`, `Copula`, `Participle`, `Parallelism`, `Idiom`, `Filler`, `Intensifier`, `Vague`, `Emphasis`, `Question`, `Symbol`, `RepeatedWord`, `Language`. `mix credo explain HouseRules.Comments.Register` prints what a convention reports.
+Each convention is one check under `HouseRules.Comments`: `Register`, `CausalChain`, `Semicolon`, `Aside`, `Justification`, `Length`, `Divider`, `Addressee`, `Marker`, `CommentedCode`, `DocChannel`, `DurationUnit`, `Restatement`, `Suppression`, `FirstPerson`, `Placeholder`, `Provenance`, `Temporal`, `Caller`, `Narration`, `Signpost`, `Personification`, `ColonList`, `StrandedVerb`, `Vocabulary`, `Copula`, `Participle`, `Parallelism`, `Idiom`, `Filler`, `Intensifier`, `Vague`, `Emphasis`, `Question`, `Symbol`, `RepeatedWord`, `Language`. `mix credo explain HouseRules.Comments.Register` prints what a convention reports.
 
 The comment checks cover `lib/`, `test/`, `config/` and `mix.exs` (their `paths` parameter), so a project lists `config/` and `mix.exs` under `files.included` in its `.credo.exs`. `HouseRules.Comments.Templates` reads the `.heex` files under `lib/`, which Credo does not load, and reports each offense with its convention's id.
 

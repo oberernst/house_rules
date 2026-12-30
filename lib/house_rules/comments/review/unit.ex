@@ -6,8 +6,8 @@ defmodule HouseRules.Comments.Review.Unit do
   `text` joins the lines of the unit. `prose` is the text without inline code
   and quotations, and the lexicons read it.
 
-  `subject` is the source line the unit describes, and `code` is all the code it
-  describes. `attribute` names the attribute that contains the unit.
+  `subject` is the described source line, and `code` is all the described code.
+  `attribute` names the attribute that contains the unit.
   """
 
   @enforce_keys [:kind, :line, :last, :text]

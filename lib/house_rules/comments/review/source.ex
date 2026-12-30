@@ -285,8 +285,8 @@ defmodule HouseRules.Comments.Review.Source do
     |> Enum.find(&String.starts_with?(&1, "defmodule"))
   end
 
-  # Specs, attributes and blank lines may sit between a docstring and the
-  # definition it documents.
+  # Specs, attributes and blank lines may sit between a docstring and its
+  # definition.
   defp subject(_name, _line, last, lines) do
     (last + 1)..(last + 20)
     |> Stream.map(&trimmed(lines, &1))

@@ -165,6 +165,23 @@ fleet's comments read, and the corpora record only that fleet is alone in it.
 comment section rather than from measurement. `commented_code` is universal
 lint.
 
+## `stranded_verb`, version 0.1.6
+
+Measured 2026-12-29 on a smaller set than the tables above: `elixir`, `mix`,
+`ex_unit` and `logger` from Elixir 1.20.5, and ecto 3.13.5, oban 2.22.0, plug
+1.19.1, phoenix 1.8.5 and phoenix_live_view 1.1.28. A rate is flagged units
+per thousand units.
+
+| corpus | units | flagged | per 1,000 |
+| --- | --- | --- | --- |
+| elixir, mix, ex_unit, logger | 12,453 | 44 | 3.5 |
+| ecto, oban, plug, phoenix, phoenix_live_view | 8,276 | 16 | 1.9 |
+
+The check is house policy. It rests on end-focus: an English sentence places
+its new fact last. A clause such as "which features it uses" fronts the object
+and leaves a pronoun and a verb in that place. The reference set ends about
+three units in a thousand that way, and the check reports each of them.
+
 ## Re-deriving
 
 The corpora are checkouts under `~/work`, absent from this repo and absent

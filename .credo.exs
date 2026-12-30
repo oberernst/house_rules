@@ -44,6 +44,7 @@
           {HouseRules.Comments.Signpost, []},
           {HouseRules.Comments.Personification, []},
           {HouseRules.Comments.ColonList, []},
+          {HouseRules.Comments.StrandedVerb, []},
           {HouseRules.Comments.Vocabulary, []},
           {HouseRules.Comments.Copula, []},
           {HouseRules.Comments.Participle, []},
