@@ -7,7 +7,7 @@ Credo checks for house style. One `mix credo --strict` run covers the code rules
 ```elixir
 def deps do
   [
-    {:house_rules, github: "oberernst/house_rules", tag: "v0.1.4", only: [:dev, :test], runtime: false}
+    {:house_rules, github: "oberernst/house_rules", tag: "v0.1.5", only: [:dev, :test], runtime: false}
   ]
 end
 ```

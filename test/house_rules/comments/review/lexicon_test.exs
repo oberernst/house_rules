@@ -46,7 +46,8 @@ defmodule HouseRules.Comments.Review.LexiconTest do
       passes: [
         "Words joined by underscores.",
         "Leaves on a graceful shutdown.",
-        "The QuickBooks realm id."
+        "The QuickBooks realm id.",
+        "Numbers right-align with tabular figures."
       ]
     ],
     temporal: [
@@ -109,7 +110,11 @@ defmodule HouseRules.Comments.Review.LexiconTest do
         "In summary, one row.",
         "Importantly, one row."
       ],
-      passes: ["Writes a note to the deal.", "The overall total."]
+      passes: [
+        "Writes a note to the deal.",
+        "The overall total.",
+        "Rows are written in short transactions."
+      ]
     ],
     copula: [
       flags: [
@@ -175,7 +180,12 @@ defmodule HouseRules.Comments.Review.LexiconTest do
     ],
     emphasis: [
       flags: ["Runs ONLY on the primary.", "IMPORTANT: one row.", "Reads the row!"],
-      passes: ["The SQL ALL operator is `ALL`.", "Returns `length!`."]
+      passes: [
+        "The SQL ALL operator is `ALL`.",
+        "Returns `length!`.",
+        "Every module sets verify_on_exit! in its setup.",
+        "Map.fetch! raises on a missing key."
+      ]
     ],
     question: [
       flags: ["Why two rows? The first is stale."],

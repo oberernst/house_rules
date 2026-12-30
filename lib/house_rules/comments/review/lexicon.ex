@@ -78,7 +78,7 @@ defmodule HouseRules.Comments.Review.Lexicon do
       {~r/^(step \d+\b|(first|next|then|now|finally|lastly),)/i, "a narrated step"}
     ],
     signpost: [
-      {~r/\b(note that|please note|note:|it(?:'s| is) (?:worth|important|useful|crucial|essential)|worth (?:noting|mentioning)|importantly|notably|keep in mind|bear in mind|in (?:summary|conclusion|essence|short|other words)|to summarize|overall,|at its core|simply put|to be clear|that said|needless to say|as mentioned|remember that)/i,
+      {~r/\b(note that|please note|note:|it(?:'s| is) (?:worth|important|useful|crucial|essential)|worth (?:noting|mentioning)|importantly|notably|keep in mind|bear in mind|in (?:summary|conclusion|essence|short(?![ -]\w)|other words)|to summarize|overall,|at its core|simply put|to be clear|that said|needless to say|as mentioned|remember that)/i,
        "a signpost"}
     ],
     personification: [
@@ -92,7 +92,7 @@ defmodule HouseRules.Comments.Review.Lexicon do
        except: ~r/(?<![A-Za-z])(?i:hold|held)|(?<=[a-z])(Hold|Held)/}
     ],
     vocabulary: [
-      {~r/\b(additionally|furthermore|moreover|delv(?:e|es|ing)|robust(?:ly|ness)?|seamless(?:ly)?|comprehensive(?:ly)?|crucial(?:ly)?|pivotal|intrica(?:te|cies|cy)|meticulous(?:ly)?|tapestry|testament|showcas(?:e|es|ing)|foster(?:s|ing)?|garner(?:s|ed)?|bolster(?:s|ed)?|vibrant|holistic(?:ally)?|nuanced?|multifaceted|paradigm|synergy|interplay|leverag(?:e|es|ed|ing)|streamlin(?:e|es|ed|ing)|empower(?:s|ing)?|facilitat(?:e|es|ing)|underscor(?:es|ing) (?:the|its|how|that)|align(?:s|ed)? with|resonat\w+)\b/i,
+      {~r/\b(additionally|furthermore|moreover|delv(?:e|es|ing)|robust(?:ly|ness)?|seamless(?:ly)?|comprehensive(?:ly)?|crucial(?:ly)?|pivotal|intrica(?:te|cies|cy)|meticulous(?:ly)?|tapestry|testament|showcas(?:e|es|ing)|foster(?:s|ing)?|garner(?:s|ed)?|bolster(?:s|ed)?|vibrant|holistic(?:ally)?|nuanced?|multifaceted|paradigm|synergy|interplay|leverag(?:e|es|ed|ing)|streamlin(?:e|es|ed|ing)|empower(?:s|ing)?|facilitat(?:e|es|ing)|underscor(?:es|ing) (?:the|its|how|that)|(?<!-)align(?:s|ed)? with|resonat\w+)\b/i,
        "machine vocabulary"},
       {~r/\b(powerful|elegant(?:ly)?|blazing(?:ly)?|cutting-edge|state-of-the-art|battle-tested|production-ready|production-grade|enterprise-grade|world-class|best-in-class|game-chang\w+|groundbreaking|revolutionary|effortless(?:ly)?|beautiful(?:ly)?|clever(?:ly)?|sophisticated|rock-solid|bulletproof|lightning-fast)\b/i,
        "promotion"}
@@ -132,7 +132,7 @@ defmodule HouseRules.Comments.Review.Lexicon do
     emphasis: [
       {~r/\b(IMPORTANT|WARNING|CRITICAL|CAREFUL|BEWARE|NOTE)\b:?/, "shouting"},
       {~r/(?<![A-Z] )\b(NOT|ALWAYS|NEVER|ONLY)\b(?! [A-Z]{2})/, "shouting"},
-      {~r/[a-z)]!(\s|$)/, "an exclamation"}
+      {~r/(?<![\w.])[A-Za-z']+\)?!(\s|$)/, "an exclamation"}
     ],
     question: [{~r{[a-z)]\?(\s+[A-Z`]|\s*$)}, "a question"}],
     symbol: [
